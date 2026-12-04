@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CECyTEM Plantel Nezahualcóyotl II | Control Escolar y Calificaciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="static/css/estilos.css" />
+</head>
+<body>
+
+  <!-- Barra Superior Gobierno / CECyTEM -->
+  <div class="gov-topbar">
+    <div class="container gov-topbar__inner">
+      <span>GOBIERNO DEL ESTADO DE MÉXICO &bull; SECRETARÍA DE EDUCACIÓN, CIENCIA, TECNOLOGÍA E INNOVACIÓN</span>
+      <span class="gov-topbar__tag">CCT: 15ETC0032V &bull; Ciclo Escolar 2026-2027</span>
+    </div>
+  </div>
+
+  <!-- Encabezado Institucional -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="brand">
+        <div class="brand__emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
+            <rect width="64" height="64" rx="14" fill="#006847" />
+            <path d="M14 24L32 15L50 24L32 33L14 24Z" fill="#FFFFFF" />
+            <path d="M21 28.5V39.5C21 43.5 26 47 32 47C38 47 43 43.5 43 39.5V28.5L32 34L21 28.5Z" fill="#B89B5E" />
+            <circle cx="50" cy="36" r="3" fill="#8A1538" />
+          </svg>
+        </div>
+        <div>
+          <span class="brand__kicker">Colegio de Estudios Científicos y Tecnológicos del Estado de México</span>
+          <h1 class="brand__title">CECyTEM Plantel Nezahualcóyotl II</h1>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#indicadores" class="site-nav__link active">Control Escolar</a>
+        <a href="#consulta" class="site-nav__link">Calificaciones</a>
+        <a href="#plantel" class="site-nav__link">Plantel Neza II</a>
+        <button type="button" class="btn btn--gold" id="btnOpenAddModal">+ Nuevo Registro</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <span class="hero__badge">Portal de Consulta Académica</span>
+        <h2>Sistema Integral de Seguimiento y Calificaciones por Parcial</h2>
+        <p>Consulta de evaluaciones correspondientes al Primero, Segundo y Tercero periodo, cálculo automático de promedios y emisión de boletas oficiales para alumnos del Plantel Nezahualcóyotl II.</p>
+      </div>
+      <div class="hero__card">
+        <div class="hero__card-row">
+          <span>Plantel:</span>
+          <strong>Nezahualcóyotl II</strong>
+        </div>
+        <div class="hero__card-row">
+          <span>Ubicación:</span>
+          <strong>Cd. Nezahualcóyotl, Edo. Méx.</strong>
+        </div>
+        <div class="hero__card-row">
+          <span>Mínima Aprobatoria:</span>
+          <strong>6.0</strong>
+        </div>
+        <div class="hero__card-row">
+          <span>Estatus del Sistema:</span>
+          <strong class="status-dot">En línea</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido Principal -->
+  <main class="container main-content">
+
+    <!-- Indicadores (KPIs) -->
+    <section id="indicadores" class="kpi-grid" aria-label="Resumen estadístico">
+      <article class="kpi-card">
+        <span class="kpi-card__label">Matrícula Filtrada</span>
+        <strong class="kpi-card__value" id="kpiTotal">28</strong>
+        <span class="kpi-card__sub">Alumnos registrados</span>
+      </article>
+      <article class="kpi-card kpi-card--green">
+        <span class="kpi-card__label">Promedio General</span>
+        <strong class="kpi-card__value" id="kpiPromedio">0.00</strong>
+        <span class="kpi-card__sub">Media de los 3 parciales</span>
+      </article>
+      <article class="kpi-card kpi-card--emerald">
+        <span class="kpi-card__label">Alumnos Aprobados</span>
+        <strong class="kpi-card__value" id="kpiAprobados">0</strong>
+        <span class="kpi-card__sub" id="kpiPorcentajeAprob">0% de aprobación</span>
+      </article>
+      <article class="kpi-card kpi-card--wine">
+        <span class="kpi-card__label">En Riesgo / Reprobados</span>
+        <strong class="kpi-card__value" id="kpiReprobados">0</strong>
+        <span class="kpi-card__sub">Promedio menor a 6.0</span>
+      </article>
+    </section>
+
+    <!-- Barra de Herramientas y Filtros -->
+    <section id="consulta" class="panel">
+      <div class="panel__header">
+        <div>
+          <h3>Acta de Calificaciones por Grupo</h3>
+          <p>Haz clic sobre cualquier alumno para visualizar o imprimir su boleta individual oficial.</p>
+        </div>
+        <div class="panel__actions">
+          <button type="button" class="btn btn--outline" id="btnExportCsv">Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group filter-group--search">
+          <label for="searchInput">Buscar alumno o matrícula</label>
+          <input type="text" id="searchInput" placeholder="Ej. Sofía Hernández o 2632001..." autocomplete="off" />
+        </div>
+        <div class="filter-group">
+          <label for="gradoFilter">Grado y Grupo</label>
+          <select id="gradoFilter">
+            <option value="TODOS">Todos los grupos</option>
+            <option value="1° A">1° A</option>
+            <option value="1° B">1° B</option>
+            <option value="2° A">2° A</option>
+            <option value="2° B">2° B</option>
+            <option value="3° A">3° A</option>
+            <option value="3° B">3° B</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="estatusFilter">Calificación (Estatus)</label>
+          <select id="estatusFilter">
+            <option value="TODOS">Todos</option>
+            <option value="Aprobado">Aprobado</option>
+            <option value="Reprobado">Reprobado</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="sortFilter">Ordenar por</label>
+          <select id="sortFilter">
+            <option value="original">Orden de lista</option>
+            <option value="nombre">Nombre (A - Z)</option>
+            <option value="promedio_desc">Promedio (Mayor a menor)</option>
+            <option value="promedio_asc">Promedio (Menor a mayor)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tabla Responsiva -->
+      <div class="table-wrapper">
+        <table class="grades-table">
+          <thead>
+            <tr>
+              <th>Matrícula</th>
+              <th>Nombre del Alumno</th>
+              <th class="text-center">Grado</th>
+              <th class="text-center">Calificación</th>
+              <th class="text-right">Primero</th>
+              <th class="text-right">Segundo</th>
+              <th class="text-right">Tercero</th>
+              <th class="text-right">Promedio</th>
+              <th class="text-center">Boleta</th>
+            </tr>
+          </thead>
+          <tbody id="gradesTableBody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4"><strong>PROMEDIO GENERAL DE LA SELECCIÓN</strong></td>
+              <td class="text-right" id="footP1">0.00</td>
+              <td class="text-right" id="footP2">0.00</td>
+              <td class="text-right" id="footP3">0.00</td>
+              <td class="text-right" id="footProm">0.00</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state hidden">
+        No se encontraron registros que coincidan con los filtros seleccionados.
+      </div>
+    </section>
+
+    <!-- Información Institucional del Plantel -->
+    <section id="plantel" class="info-banner">
+      <div>
+        <span class="info-banner__tag">Identidad CECyTEM</span>
+        <h4>Plantel Nezahualcóyotl II — Formación Científica y Tecnológica</h4>
+        <p>Departamento de Servicios Escolares y Control Académico. Para aclaraciones sobre calificaciones parciales, acudir a ventanilla con credencial vigente dentro de los 5 días hábiles posteriores a la publicación.</p>
+      </div>
+      <div class="info-banner__meta">
+        <div><strong>Horario de Atención:</strong> Lunes a Viernes de 07:00 a 19:00 hrs</div>
+        <div><strong>Municipio:</strong> Nezahualcóyotl, Estado de México</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <strong>CECyTEM Plantel Nezahualcóyotl II</strong>
+        <p>Colegio de Estudios Científicos y Tecnológicos del Estado de México</p>
+      </div>
+      <p class="site-footer__copy">Sistema Académico de Consulta &bull; Ciclo 2026-2027</p>
+    </div>
+  </footer>
+
+  <!-- Modal Boleta Individual -->
+  <div class="modal-backdrop hidden" id="boletaModal" role="dialog" aria-modal="true" aria-labelledby="boletaTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <div>
+          <span class="modal__kicker">CECyTEM PLANTEL NEZAHUALCÓYOTL II</span>
+          <h4 id="boletaTitle">Boleta Individual de Calificaciones</h4>
+        </div>
+        <button type="button" class="modal__close" id="btnCloseBoleta" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <div class="modal__body" id="printableBoleta">
+        <div class="boleta-student">
+          <div>
+            <span class="boleta-label">Nombre del Alumno</span>
+            <strong id="bNombre">-</strong>
+          </div>
+          <div>
+            <span class="boleta-label">Matrícula</span>
+            <strong id="bMatricula">-</strong>
+          </div>
+          <div>
+            <span class="boleta-label">Grado y Grupo</span>
+            <strong id="bGrado">-</strong>
+          </div>
+          <div>
+            <span class="boleta-label">Estatus</span>
+            <span id="bEstatus" class="badge">-</span>
+          </div>
+        </div>
+
+        <table class="boleta-table">
+          <thead>
+            <tr>
+              <th>Periodo de Evaluación</th>
+              <th class="text-right">Calificación Obtenida</th>
+              <th>Desempeño</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Primer Parcial (Primero)</td>
+              <td class="text-right" id="bP1">0.0</td>
+              <td id="bDesc1">-</td>
+            </tr>
+            <tr>
+              <td>Segundo Parcial (Segundo)</td>
+              <td class="text-right" id="bP2">0.0</td>
+              <td id="bDesc2">-</td>
+            </tr>
+            <tr>
+              <td>Tercer Parcial (Tercero)</td>
+              <td class="text-right" id="bP3">0.0</td>
+              <td id="bDesc3">-</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td><strong>PROMEDIO FINAL ACUMULADO</strong></td>
+              <td class="text-right"><strong id="bProm">0.0</strong></td>
+              <td><strong id="bDescFinal">-</strong></td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <!-- Gráfica visual de barras -->
+        <div class="boleta-chart">
+          <h5>Comparativo de Rendimiento por Parcial</h5>
+          <div class="bar-row">
+            <span>Primero</span>
+            <div class="bar-track"><div class="bar-fill" id="barP1"></div></div>
+            <strong id="barVal1">0.0</strong>
+          </div>
+          <div class="bar-row">
+            <span>Segundo</span>
+            <div class="bar-track"><div class="bar-fill" id="barP2"></div></div>
+            <strong id="barVal2">0.0</strong>
+          </div>
+          <div class="bar-row">
+            <span>Tercero</span>
+            <div class="bar-track"><div class="bar-fill" id="barP3"></div></div>
+            <strong id="barVal3">0.0</strong>
+          </div>
+        </div>
+
+        <div class="boleta-seal">
+          <span>Sello Digital Control Escolar &bull; Plantel Nezahualcóyotl II</span>
+          <span id="bFolio">Folio: CECY-N2-0000</span>
+        </div>
+      </div>
+
+      <div class="modal__footer">
+        <button type="button" class="btn btn--outline" id="btnCloseBoleta2">Cerrar</button>
+        <button type="button" class="btn btn--green" onclick="window.print()">Imprimir Boleta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Agregar Alumno -->
+  <div class="modal-backdrop hidden" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="modal modal--sm">
+      <div class="modal__header">
+        <div>
+          <span class="modal__kicker">CONTROL ESCOLAR</span>
+          <h4 id="addTitle">Registrar Nueva Calificación</h4>
+        </div>
+        <button type="button" class="modal__close" id="btnCloseAdd" aria-label="Cerrar">&times;</button>
+      </div>
+      <form id="addStudentForm" class="modal__body">
+        <div class="form-field">
+          <label for="inNombre">Nombre Completo del Alumno</label>
+          <input type="text" id="inNombre" required placeholder="Ej. Luis Fernando Pérez Soto" />
+        </div>
+        <div class="form-field">
+          <label for="inGrado">Grado y Grupo</label>
+          <select id="inGrado" required>
+            <option value="1° A">1° A</option>
+            <option value="1° B">1° B</option>
+            <option value="2° A">2° A</option>
+            <option value="2° B">2° B</option>
+            <option value="3° A">3° A</option>
+            <option value="3° B">3° B</option>
+          </select>
+        </div>
+        <div class="form-grid-3">
+          <div class="form-field">
+            <label for="inP1">Primero</label>
+            <input type="number" id="inP1" min="0" max="10" step="0.1" required value="8.0" />
+          </div>
+          <div class="form-field">
+            <label for="inP2">Segundo</label>
+            <input type="number" id="inP2" min="0" max="10" step="0.1" required value="8.5" />
+          </div>
+          <div class="form-field">
+            <label for="inP3">Tercero</label>
+            <input type="number" id="inP3" min="0" max="10" step="0.1" required value="9.0" />
+          </div>
+        </div>
+        <div class="modal__footer modal__footer--inline">
+          <button type="button" class="btn btn--outline" id="btnCancelAdd">Cancelar</button>
+          <button type="submit" class="btn btn--green">Guardar Registro</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="static/js/scripts.js"></script>
+</body>
+</html>
